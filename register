@@ -1,0 +1,29 @@
+import requests
+import json
+REG_ENDPOINT = "http://13.232.85.5/api/register"
+
+payload = {
+    "email": "jagruthi255@gmail.com",
+    "name": "muthineni jagruthi",
+    "rollNo": "22701A0576",
+    "githubUsername": "22701A0576",
+    "accessCode": "yzZvgG"
+}
+try:
+    resp = requests.post(REG_ENDPOINT, json=payload, timeout=10)
+    resp.raise_for_status()
+    data = resp.json()
+    print(" Registration success:")
+    print(json.dumps(data, indent=2))
+
+    # If the API returns credentials
+    client_id = data.get("jagruthimuthineni")
+    client_secret = data.get("jagruthi@1818")
+    if client_id and client_secret:
+        print("Save these safely:", client_id, client_secret)
+except requests.HTTPError as e:
+    print("Server error:", e.response.status_code, e.response.text)
+except requests.RequestException as e:
+    print(" Request failed:", str(e))
+except ValueError:
+    print("Failed to decode JSON. Response was:", resp.text)
